@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FTC BioBuzz Zor Çark</title>
-<meta name="claude:search" content="FTC BioBuzz standı için zor soru çarkı. Gelen kişi çarkı bir kez çevirir; biyoloji, FTC ve FIRST, mühendislik, kodlama, fizik ve kimya sorularından biri çıkar, doğru bilirse ödül kazanır. Cevap yalnızca telefondan açılan şifreli yönetici panelinde görünür. Çarkıfelek tarzı, bal peteği desenli sarı-siyah bir yarışma oyunu.">
+<meta name="claude:search" content="FTC BioBuzz standı için zor soru çarkı. Gelen kişi çarkı bir kez çevirir; 2026-2027 FTC BIOBUZZ yarışma kılavuzundan oyun, saha, robot, maç kuralları ve ödüller üzerine bir soru çıkar, doğru bilirse ödül kazanır. Cevap yalnızca telefondan açılan şifreli yönetici panelinde görünür. Çarkıfelek tarzı, bal peteği desenli sarı-siyah bir yarışma oyunu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
       <div><div class="disp" id="sWon">0</div><div class="muted">ödül verildi</div></div>
     </div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <label>Soru kodu ile bul<input id="codeIn" placeholder="ör. BIO-07" autocomplete="off"></label>
+      <label>Soru kodu ile bul<input id="codeIn" placeholder="ör. OYN-07" autocomplete="off"></label>
       <div id="codeOut" class="muted"></div>
     </div>
     <details class="card bank"><summary>Tüm soru bankası</summary><input id="bankQ" placeholder="Ara…" autocomplete="off" style="margin:8px 0"><div id="bank"></div></details>
@@ -169,79 +169,80 @@ const PIN = 'biobuzz';        // yönetici şifresi — burada değiştirin
 const SURE = 45;              // soru başına saniye
 
 const CATS = {
-  bio:{n:'Biyoloji',k:'BIO',col:'#2f9e63'},
-  ftc:{n:'FTC & FIRST',k:'FTC',col:'#e8701a'},
-  eng:{n:'Mühendislik',k:'MUH',col:'#2a74c4'},
-  kod:{n:'Kodlama',k:'KOD',col:'#7148c9'},
-  fiz:{n:'Fizik & Kimya',k:'FIZ',col:'#d63c4b'}
+  oyn:{n:'Oyun & Skor',k:'OYN',col:'#2f9e63'},
+  sah:{n:'Saha',k:'SAH',col:'#e8701a'},
+  rob:{n:'Robot',k:'ROB',col:'#2a74c4'},
+  kur:{n:'Maç & Ceza',k:'MAC',col:'#7148c9'},
+  odl:{n:'Ödüller',k:'ODL',col:'#d63c4b'}
 };
-const SEGS = ['bio','ftc','eng','kod','fiz','bio','ftc','eng','kod','fiz'];
+const SEGS = ['oyn','sah','rob','kur','odl','oyn','sah','rob','kur','odl'];
 /* Soru bankası: c=kategori, q=soru, a=cevap, n=açıklama (isteğe bağlı) */
 const Q = [
- {c:'bio',q:'Calvin döngüsünde CO₂\'yi ribuloz bisfosfata (RuBP) bağlayan enzimin adı nedir?',a:'RuBisCO',n:'Ribuloz-1,5-bisfosfat karboksilaz/oksijenaz; dünyada en bol bulunan protein olduğu düşünülür.'},
- {c:'bio',q:'DNA eşlenmesinde geri kalan (kesikli) iplikteki Okazaki parçalarını birbirine bağlayan enzim hangisidir?',a:'DNA ligaz'},
- {c:'bio',q:'Kromozom uçlarını uzatan ve kendi RNA kalıbını taşıyan enzim hangisidir?',a:'Telomeraz'},
- {c:'bio',q:'Mitokondrideki elektron taşıma zincirinin son elektron alıcısı nedir ve neye dönüşür?',a:'Oksijen (O₂); suya (H₂O) indirgenir'},
- {c:'bio',q:'Genetik koddaki üç "dur" (stop) kodonunu söyleyin.',a:'UAA, UAG, UGA'},
- {c:'bio',q:'Bir nöronun yaklaşık dinlenme zar potansiyeli kaç milivolttur?',a:'Yaklaşık −70 mV'},
- {c:'bio',q:'Sodyum-potasyum pompası bir ATP harcayarak kaç Na⁺ iyonunu dışarı, kaç K⁺ iyonunu içeri taşır?',a:'3 Na⁺ dışarı, 2 K⁺ içeri'},
- {c:'bio',q:'İnsan vücudundaki en küçük kemik hangisidir ve nerede bulunur?',a:'Üzengi kemiği (stapes), orta kulakta'},
- {c:'bio',q:'Hücre zarının "akışkan mozaik modeli"ni 1972\'de öneren iki bilim insanı kimdir?',a:'Singer ve Nicolson'},
- {c:'bio',q:'Glikolizde bir glikoz molekülünden net kaç ATP ve kaç NADH elde edilir?',a:'Net 2 ATP ve 2 NADH',n:'Sonunda 2 pirüvat oluşur.'},
- {c:'bio',q:'Bitkilerde bekçi hücrelerine girerek stomaların açılmasını sağlayan iyon hangisidir?',a:'Potasyum (K⁺)'},
- {c:'bio',q:'Kan pıhtılaşmasında fibrinojeni fibrine dönüştüren enzim hangisidir?',a:'Trombin'},
+ /* Kaynak: 2026-2027 FIRST Tech Challenge BIOBUZZ Yarışma Kılavuzu, Türkçe TU10 */
+ {c:'oyn',q:'BIOBUZZ\'da bir HIVE TIP kaç puan değerindedir?',a:'20 puan',n:'Hem AUTO\'da hem TELEOP\'ta 20 puan.'},
+ {c:'oyn',q:'LEAVE kaç puan kazandırır ve robot bunun için ne yapmalıdır?',a:'3 puan; robot çevre duvarına artık temas etmeyecek şekilde hareket etmeli',n:'Yalnızca AUTO\'da verilir.'},
+ {c:'oyn',q:'PARK kaç puan kazandırır ve robot nereye girmelidir?',a:'5 puan; en azından kısmen LOADING ZONE\'a girmeli',n:'AUTO\'da da TELEOP\'ta da 5 puan.'},
+ {c:'oyn',q:'Sahip olunan bir FLOWER\'ın içindeki her POLLEN veya NECTAR kaç puan değerindedir?',a:'2 puan'},
+ {c:'oyn',q:'GARDEN içindeki her POLLEN veya NECTAR kaç puan değerindedir?',a:'1 puan',n:'GARDEN, rengine ait ALLIANCE\'a puan kazandırır; öğeyi kimin koyduğu önemli değildir.'},
+ {c:'oyn',q:'"Alt NECTAR Bonusu" kaç puandır ve hangi ALLIANCE kazanır?',a:'5 puan; FLOWER\'da kendi rengindeki en alttaki NECTAR\'a sahip ALLIANCE'},
+ {c:'oyn',q:'Maç sonunda yukarı bakan bir CELL\'de kalan her POLLEN veya NECTAR kaç puan kazandırır?',a:'2 puan'},
+ {c:'oyn',q:'Bir FLOWER\'ın sahibi hangi ALLIANCE olur?',a:'Skorlama kriterini karşılayan en üstteki NECTAR\'ı kendi renginde olan ALLIANCE',n:'Sahip, o FLOWER\'daki tüm POLLEN ve NECTAR için puan alır; onları kimin koyduğu önemli değildir.'},
+ {c:'oyn',q:'FLOWER skorlaması maçın hangi anından itibaren başlayabilir?',a:'Maçın bitmesine 1 dakika kala',n:'Daha önce yapılan FLOWER skorları puanlanır ama cezaya tabidir.'},
+ {c:'oyn',q:'Normal etkinliklerde SWARM RP için eşik nedir?',a:'Toplam LEAVE + PARK puanının 16 veya üzeri olması'},
+ {c:'oyn',q:'Normal etkinliklerde POLLINATOR 1 RP ve POLLINATOR 2 RP için kaçar TIP gerekir?',a:'POLLINATOR 1: 4 TIP, POLLINATOR 2: 7 TIP'},
+ {c:'oyn',q:'Bir HIVE her TIPPED olduğunda, puan dışında ne olur?',a:'ALLIANCE AREA\'daki 5 NECTAR\'dan biri sahaya sokulabilir (ilave NECTAR açılır)',n:'Son 60 saniyede kalan tüm NECTAR\'lar sahaya sokulabilir.'},
 
- {c:'ftc',q:'FIRST kısaltmasının İngilizce açılımı nedir?',a:'For Inspiration and Recognition of Science and Technology'},
- {c:'ftc',q:'FIRST\'ü 1989 yılında kim kurdu?',a:'Dean Kamen'},
- {c:'ftc',q:'"Gracious Professionalism" kavramını ortaya atan MIT profesörü kimdir?',a:'Dr. Woodie Flowers'},
- {c:'ftc',q:'FTC\'de verilen en prestijli ödülün adı nedir?',a:'Inspire Award'},
- {c:'ftc',q:'Bir FTC robotu maç başında en fazla hangi boyutlara sığmalıdır (inç olarak)?',a:'18 × 18 × 18 inç'},
- {c:'ftc',q:'Bir FTC maçında otonom periyot kaç saniye, sürücü kontrollü periyot kaç dakika sürer?',a:'30 saniye otonom, 2 dakika sürücü kontrollü',n:'Aralarında kısa bir geçiş süresi vardır.'},
- {c:'ftc',q:'Bir FTC ittifakı kaç takımdan oluşur ve ittifak renkleri nelerdir?',a:'2 takım; kırmızı ve mavi'},
- {c:'ftc',q:'Bir FTC oyun sahası yaklaşık kaç fit × kaç fittir?',a:'12 ft × 12 ft (yaklaşık 3,66 m × 3,66 m)'},
- {c:'ftc',q:'2025–2026 FTC sezonunun oyun adı nedir?',a:'DECODE'},
- {c:'ftc',q:'FIRST\'ün "Coopertition" kavramı hangi iki kelimenin birleşimidir?',a:'Cooperation + Competition (iş birliği + rekabet)'},
- {c:'ftc',q:'FTC robotlarında ana kontrolör olarak kullanılan REV cihazının adı nedir?',a:'REV Control Hub'},
- {c:'ftc',q:'FTC\'de takımın mühendislik sürecini belgeleyen ve jüri tarafından değerlendirilen dokümanın adı nedir?',a:'Engineering Portfolio (mühendislik portfolyosu)'},
+ {c:'sah',q:'Bir BIOBUZZ maçında toplam kaç POLLEN ve kaç NECTAR bulunur?',a:'40 POLLEN ve 16 NECTAR (8 kırmızı + 8 mavi)'},
+ {c:'sah',q:'POLLEN ve NECTAR hangi renktedir ve yaklaşık çapları kaçtır?',a:'POLLEN sarı, yaklaşık 2,8 inç (7,1 cm); NECTAR kırmızı ve mavi, yaklaşık 3,6 inç (9,1 cm)'},
+ {c:'sah',q:'Sahada kaç FLOWER vardır ve maç başında her birinde kaç POLLEN bulunur?',a:'4 FLOWER, her birinde 4 POLLEN'},
+ {c:'sah',q:'Maç başında her robota kaç POLLEN ön yüklenir?',a:'4 POLLEN',n:'4 robot × 4 = 16 POLLEN.'},
+ {c:'sah',q:'Her HIVE kaç CELL\'den oluşur ve CELL\'ler arasında yaklaşık ne kadar mesafe vardır?',a:'2 CELL; aralarında yaklaşık 18,8 inç (47,8 cm)'},
+ {c:'sah',q:'BIOBUZZ sahası kaç köpük TILE\'dan oluşur ve bir TILE yaklaşık kaç inçtir?',a:'36 TILE; her biri yaklaşık 24 × 24 inç (60,95 cm)',n:'Saha yaklaşık 144 × 144 inç (365,75 cm).'},
+ {c:'sah',q:'BIOBUZZ AprilTag\'leri hangi etiket ailesindendir ve kaç inçtir?',a:'36h11 ailesi, 3,25 inç (8,25 cm) kare'},
+ {c:'sah',q:'Sahadaki AprilTag ID\'leri hangi aralıktadır ve her kümede kaç etiket vardır?',a:'30–45 arası; her CELL\'in altında 4 etiketlik bir küme'},
+ {c:'sah',q:'FLOWER\'ın üst açıklığının çapı ve TILE\'lardan yüksekliği yaklaşık kaçtır?',a:'Yaklaşık 4 inç (10,15 cm) çap, 21,5 inç (54,6 cm) yükseklik'},
+ {c:'sah',q:'HIVE\'ların döndüğü pivot ekseni TILE\'lardan ne kadar yüksektedir?',a:'43,95 inç (111,65 cm)'},
+ {c:'sah',q:'Maç başında yukarı bakan her CELL\'de kaç NECTAR ve her ALLIANCE AREA\'da kaç NECTAR bulunur?',a:'CELL\'de 3, ALLIANCE AREA\'da 5'},
+ {c:'sah',q:'CELL açıklığı yaklaşık kaç inç genişlik, yükseklik ve derinliktedir?',a:'Yaklaşık 20 inç genişlik, 14 inç yükseklik, 12 inç derinlik'},
 
- {c:'eng',q:'20 dişli bir motor dişlisi 60 dişli bir dişliyi çeviriyor. Çıkıştaki hız ve tork nasıl değişir?',a:'Hız 1/3\'e düşer, tork 3 katına çıkar',n:'Sürtünme ihmal edilirse.'},
- {c:'eng',q:'Mecanum tekerleğindeki küçük silindirler tekerlek eksenine kaç derece açıyla yerleştirilir?',a:'45°'},
- {c:'eng',q:'PID kontrolünde "I" (integral) terimi öncelikle hangi tür hatayı giderir?',a:'Kalıcı durum (steady-state) hatasını'},
- {c:'eng',q:'PID kontrolünde "D" (türev) terimi ne işe yarar?',a:'Hatanın değişim hızına tepki verir; aşmayı (overshoot) ve salınımı azaltır'},
- {c:'eng',q:'Çapı 96 mm olan bir tekerlek bir tam turda yaklaşık kaç santimetre ilerler?',a:'Yaklaşık 30,2 cm',n:'π × 9,6 cm'},
- {c:'eng',q:'Motor encoder\'ı motor milinin bir turunda 28 tick veriyor ve 20:1 redüktör var. Çıkış milinin bir turu kaç tick eder?',a:'560 tick'},
- {c:'eng',q:'Yükü taşıyan 4 ip bulunan ideal bir palanga (makara) sisteminin mekanik avantajı kaçtır?',a:'4'},
- {c:'eng',q:'Bir IMU (ataletsel ölçüm birimi) genellikle hangi sensörleri birleştirir?',a:'Jiroskop ve ivmeölçer (çoğu zaman manyetometre de)'},
- {c:'eng',q:'Robotun tekerlek ya da serbest tekerlek dönüşlerinden sahadaki konumunu hesaplama yöntemine ne denir?',a:'Odometri'},
- {c:'eng',q:'0,5 m uzunluğundaki bir kola dik olarak 20 N kuvvet uygulanıyor. Oluşan tork kaçtır?',a:'10 N·m',n:'τ = F × r'},
- {c:'eng',q:'Standart bir hobi servo motoru hedef konumunu hangi tür sinyalle alır?',a:'PWM (darbe genişlik modülasyonu)'},
- {c:'eng',q:'Tank sürüş yerine mecanum tekerlek seçmenin en büyük avantajı nedir?',a:'Robotun yana (strafe) gidebilmesi; holonomik hareket'},
+ {c:'rob',q:'Robotun STARTING CONFIGURATION\'ı hangi boyutla sınırlıdır?',a:'18 inçlik küp (18 × 18 × 18 inç, 45,7 cm)'},
+ {c:'rob',q:'Maç başladıktan sonra tamamen genişlemiş bir robot hangi boyutlandırma hacminin içinde kalmalıdır?',a:'18 × 24 inç taban, 29 inç yükseklik (45,7 × 61 × 73,65 cm)'},
+ {c:'rob',q:'Bir robotta en fazla kaç motor ve kaç servo bulunabilir?',a:'8 motor ve 8 servo'},
+ {c:'rob',q:'BIOBUZZ robotları için ağırlık sınırı nedir?',a:'Resmî bir ağırlık sınırı yoktur (R104)'},
+ {c:'rob',q:'Bir robotta kaç ana batarya olabilir ve hangi tip olmalıdır?',a:'Yalnızca 1 adet onaylı 12V NiMH batarya'},
+ {c:'rob',q:'Ana güç hattında hangi sigorta kullanılır?',a:'20A ATM mini bıçak sigorta'},
+ {c:'rob',q:'REV Control Hub servolara kaç volt verir, REV Servo Power Module kaç volt verir?',a:'Control Hub 5V, Servo Power Module 6V'},
+ {c:'rob',q:'Bir servonun 6V\'taki dur-kalk (stall) akımı ve gücü en fazla ne kadar olabilir?',a:'En fazla 4 amper ve 8 watt (6V\'ta)'},
+ {c:'rob',q:'Robotun genişleme sınırları yazılımla sağlanabilir mi?',a:'Hayır; yazılım kullanılmadan fiziksel olarak sınırlanmalıdır'},
+ {c:'rob',q:'Robot, maç sırasında kasıtlı olarak parça bırakacak şekilde tasarlanabilir mi?',a:'Hayır; tek bir montaj olarak kalmalı, parçaları kasıtlı olarak ayıramaz (R105)'},
+ {c:'rob',q:'ROBOT SIGN üzerindeki takım numarası rakamları yaklaşık kaç inç yüksekliğinde ve ne renk olmalıdır?',a:'Yaklaşık 2,25 inç (5,7 cm), düz opak beyaz Arap rakamları'},
+ {c:'rob',q:'İzin verilen 12V DC motorlardan en az iki tanesini söyleyin.',a:'Örn. REV HD Hex, REV Core Hex, goBILDA Yellow Jacket, goBILDA 5000, AndyMark NeveRest, TETRIX TorqueNADO, Studica Maverick',n:'Listeden herhangi ikisi doğru kabul edilir.'},
 
- {c:'kod',q:'FTC\'de LinearOpMode içinde, sürücü START\'a basana kadar programı bekleten metod hangisidir?',a:'waitForStart()'},
- {c:'kod',q:'FTC\'de iterative OpMode\'da, maç boyunca tekrar tekrar çağrılan metod hangisidir?',a:'loop()'},
- {c:'kod',q:'Telemetri verilerinin Driver Station ekranında görünmesi için hangi metod çağrılmalıdır?',a:'telemetry.update()'},
- {c:'kod',q:'DcMotor.setPower() metodu hangi aralıkta değer alır?',a:'−1.0 ile 1.0 arası'},
- {c:'kod',q:'Java\'da int a = 7 / 2; satırından sonra a kaçtır?',a:'3',n:'Tam sayı bölmesinde küsurat atılır.'},
- {c:'kod',q:'Java\'da 17 % 5 işleminin sonucu kaçtır?',a:'2'},
- {c:'kod',q:'Bir motoru RUN_TO_POSITION moduna almadan önce hangi metod çağrılmalıdır?',a:'setTargetPosition()'},
- {c:'kod',q:'İkilik (binary) 101101 sayısının onluk karşılığı kaçtır?',a:'45'},
- {c:'kod',q:'hardwareMap.get(DcMotor.class, "solOn") ifadesindeki "solOn" neyi ifade eder?',a:'Robot konfigürasyonunda o cihaza verilen isim'},
- {c:'kod',q:'Java\'da String karşılaştırırken == ile .equals() arasındaki fark nedir?',a:'== referansı (aynı nesne mi), .equals() içeriği karşılaştırır'},
- {c:'kod',q:'for (int i = 0; i < 10; i += 3) döngüsü kaç kez çalışır?',a:'4 kez (i = 0, 3, 6, 9)'},
- {c:'kod',q:'Onaltılık (hex) 0xFF sayısının onluk değeri kaçtır?',a:'255'},
+ {c:'kur',q:'Bir BIOBUZZ maçının periyotları ve süreleri nelerdir?',a:'30 sn AUTO, 8 sn geçiş, 2 dk TELEOP'},
+ {c:'kur',q:'MINOR FOUL ve MAJOR FOUL rakibe kaçar puan kazandırır?',a:'MINOR FOUL 5 puan, MAJOR FOUL 20 puan'},
+ {c:'kur',q:'Aynı turnuva aşamasında ikinci YELLOW CARD alan takıma ne olur?',a:'Otomatik olarak RED CARD\'a dönüşür'},
+ {c:'kur',q:'RED CARD alan takım sıralama maçında ne alır?',a:'DISQUALIFIED olur: 0 maç puanı ve 0 sıralama puanı'},
+ {c:'kur',q:'Bir robot rakip robotu en fazla kaç saniye PIN\'leyebilir (sıkıştırabilir)?',a:'3 saniye'},
+ {c:'kur',q:'DRIVE TEAM\'deki 3 özel rol nedir?',a:'DRIVE COACH, DRIVER ve HUMAN PLAYER'},
+ {c:'kur',q:'Kılavuza göre MOMENTARY ve CONTINUOUS yaklaşık kaç saniyeyi ifade eder?',a:'MOMENTARY yaklaşık 3 saniyeden kısa, CONTINUOUS yaklaşık 10 saniyeden uzun'},
+ {c:'kur',q:'G411\'e göre bir ALLIANCE, rakibin kaç taneden fazla skor öğesine erişimini engelleyemez?',a:'8'},
+ {c:'kur',q:'Bir HIVE\'ı TIP etmenin izin verilen tek yolu nedir?',a:'Yukarı bakan CELL\'e SCORING ELEMENT LAUNCH etmek',n:'HIVE\'a çarparak veya başka şekilde müdahale etmek G417 ihlalidir.'},
+ {c:'kur',q:'"FLOWER Sahipliği Kilidi Açıldı" uyarısı zamanlayıcı kaçtayken ve hangi sesle verilir?',a:'1:00\'da, çan sesiyle'},
+ {c:'kur',q:'Maçın son 20 saniyesi hangi sesle duyurulur?',a:'Tren düdüğü'},
+ {c:'kur',q:'Maç skorları, fauller ve kartlarla ilgili kararlarda nihai yetki kimdedir?',a:'Baş REFEREE (Baş Hakem)'},
 
- {c:'fiz',q:'Avogadro sayısı yaklaşık kaçtır?',a:'6,022 × 10²³'},
- {c:'fiz',q:'Mutlak sıfır kaç santigrat derecedir?',a:'−273,15 °C'},
- {c:'fiz',q:'Periyodik tablodaki en elektronegatif element hangisidir?',a:'Flor (F)'},
- {c:'fiz',q:'12 V\'luk bir bataryaya 4 Ω\'luk bir direnç bağlanıyor. Akım ve harcanan güç kaçtır?',a:'3 A ve 36 W'},
- {c:'fiz',q:'Işığın boşluktaki hızı yaklaşık kaç m/s\'dir?',a:'Yaklaşık 3 × 10⁸ m/s'},
- {c:'fiz',q:'Elmas ve grafitin aynı elementin farklı biçimleri olmasına ne ad verilir?',a:'Allotropi (karbonun allotropları)'},
- {c:'fiz',q:'Newton\'un üçüncü hareket yasası neyi söyler?',a:'Her etkiye eşit büyüklükte ve zıt yönde bir tepki vardır'},
- {c:'fiz',q:'1 kg kütleli bir cisim yerden 10 m yüksekte. Potansiyel enerjisi kaç jouledür? (g = 9,8 m/s²)',a:'98 J'},
- {c:'fiz',q:'pH\'ı 3 olan bir çözeltinin H⁺ derişimi, pH\'ı 5 olandan kaç kat fazladır?',a:'100 kat'},
- {c:'fiz',q:'Paralel bağlı iki adet 6 Ω\'luk direncin eşdeğer direnci kaçtır?',a:'3 Ω'},
- {c:'fiz',q:'Bir atomun kimyasal özelliklerini büyük ölçüde hangi elektronlar belirler?',a:'Değerlik (en dış kabuk) elektronları'},
- {c:'fiz',q:'Ses havada mı yoksa çelikte mi daha hızlı yayılır?',a:'Çelikte (yaklaşık 5000 m/s; havada yaklaşık 343 m/s)'}
+ {c:'odl',q:'FIRST kısaltmasının açılımı nedir?',a:'For Inspiration and Recognition of Science and Technology',n:'Bilime ve Teknolojiye İlham Vermek ve Değer Vermek.'},
+ {c:'odl',q:'BIOBUZZ oyunu hangi sponsorun sunumuyla oynanır?',a:'RTX'},
+ {c:'odl',q:'Tüm FIRST programları için güçlü bir rol model olan takıma verilen en prestijli ödül hangisidir?',a:'Inspire Award'},
+ {c:'odl',q:'Mükemmel bir PORTFOLIO nedeniyle takımı takdir eden ödül hangisidir?',a:'Think Award'},
+ {c:'odl',q:'Oyun zorluklarını sensörler ve yazılımla yaratıcı şekilde çözen takıma hangi ödül verilir?',a:'Control Award'},
+ {c:'odl',q:'STEM topluluğuyla anlamlı ortaklıklar kuran takıma hangi ödül verilir?',a:'Connect Award'},
+ {c:'odl',q:'Biçim, işlev ve görünümü dengeleyen, endüstriyel tasarım ilkelerini anlayan takıma hangi ödül verilir?',a:'Design Award'},
+ {c:'odl',q:'Robotunun bir kısmı için yaratıcı ve orijinal tasarımı olan takıma hangi ödül verilir?',a:'Innovate Award'},
+ {c:'odl',q:'Takımın gelecek sezonlarda devam etmesini sağlayan liderlik ve kaynakları takdir eden ödül hangisidir?',a:'Sustain Award'},
+ {c:'odl',q:'Kılavuza göre "STUDENT" kimdir?',a:'Sezonun 1 Eylül tarihi itibarıyla liseyi (veya eşdeğerini) tamamlamamış kişi'},
+ {c:'odl',q:'Saha, robotlar ve oyunla ilgili teknik konulardan sorumlu olan ve takımların savunucusu olarak çalışan gönüllü kimdir?',a:'FTA (FIRST Teknik Danışmanı)'},
+ {c:'odl',q:'Kılavuzdaki "CIC" kısaltması neyi ifade eder?',a:'Yarışma Dürüstlüğü Sözleşmesi (Competition Integrity Contract)'}
 ];
 const cnt = {};
 Q.forEach(x=>{cnt[x.c]=(cnt[x.c]||0)+1;x.id=CATS[x.c].k+'-'+String(cnt[x.c]).padStart(2,'0')});
@@ -304,7 +305,7 @@ function startTicks(){
 }
 function pickQ(c){
   let pool=Q.filter(x=>x.c===c&&!S.used.includes(x.id));
-  if(!pool.length){S.used=S.used.filter(id=>byId[id].c!==c);pool=Q.filter(x=>x.c===c)}
+  if(!pool.length){S.used=S.used.filter(id=>byId[id]&&byId[id].c!==c);pool=Q.filter(x=>x.c===c)}
   const q=pool[Math.floor(Math.random()*pool.length)];S.used.push(q.id);return q;
 }
 function land(){
@@ -508,7 +509,7 @@ const net={
 function start(data){
   let saved=data&&data.used?data:null;
   if(!saved){try{saved=JSON.parse(localStorage.getItem('bbz-cark2')||'null')}catch(e){}}
-  if(saved&&Array.isArray(saved.used))S=Object.assign(fresh(),saved);
+  if(saved&&Array.isArray(saved.used)){S=Object.assign(fresh(),saved);S.used=S.used.filter(id=>byId[id]);if(S.qid&&!byId[S.qid]){S.phase='idle';S.qid=null}}
   if(S.phase==='spin'){S.phase='idle';S.seg=-1}
   drawWheel();
   $('wheel').style.transition='none';$('wheel').style.transform=`rotate(${S.rot}deg)`;
