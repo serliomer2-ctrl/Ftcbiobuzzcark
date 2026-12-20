@@ -3,7 +3,7 @@
 Stant oyunu: gelen kişi çarkı **bir kez** çevirir, gelen zor soruyu 45 saniyede cevaplar, doğru bilirse **ödül** kazanır.
 Kategoriler: Biyoloji, FTC & FIRST, Mühendislik, Kodlama, Fizik & Kimya (60 soru).
 
-**Adres:** https://serliomer2-ctrl.github.io/Ftcbiobuzzcark/ (GitHub Pages)
+**Adres:** https://ftccarkbio.serli.net/ (GitHub Pages) — yönetici: https://ftccarkbio.serli.net/#admin
 
 - **Bilgisayar:** sayfayı aç, ÇEVİR (veya Boşluk). Soru ekranda çıkar, cevap çıkmaz.
 - **Telefon:** aynı sayfada **Yönetici** düğmesi (veya `#admin`) → şifre `biobuzz`. Cevap burada görünür; **Doğru · Ödül**, **Yanlış**, **Çarkı çevir**, **Sıradaki kişi** düğmeleri ve oynayan/ödül sayaçları buradadır.
