@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FTC BioBuzz Zor Çark</title>
-<meta name="claude:search" content="FTC BioBuzz takımı için zor bilgi yarışması çarkı. Çark bilgisayarda döner; biyoloji, FTC ve FIRST, mühendislik, kodlama, fizik ve kimya sorularından birine düşer, takımlar puan toplar. Cevaplar yalnızca telefondan açılan şifreli yönetici panelinde görünür. Çarkıfelek tarzı, bal peteği desenli sarı-siyah bir yarışma oyunu.">
+<meta name="claude:search" content="FTC BioBuzz standı için zor soru çarkı. Gelen kişi çarkı bir kez çevirir; biyoloji, FTC ve FIRST, mühendislik, kodlama, fizik ve kimya sorularından biri çıkar, doğru bilirse ödül kazanır. Cevap yalnızca telefondan açılan şifreli yönetici panelinde görünür. Çarkıfelek tarzı, bal peteği desenli sarı-siyah bir yarışma oyunu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#14110b;--panel:#211c12;--line:#3a3120;--ink:#fff8e6;--dim:#c9bb98;--honey:#ffc72c;--honey2:#f5a400;--ok:#3bb273;--no:#e84855;--r:18px}
+:root{color-scheme:dark;--bg:#14110b;--panel:#211c12;--line:#3a3120;--ink:#fff8e6;--dim:#c9bb98;--honey:#ffc72c;--ok:#3bb273;--no:#e84855;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23ffc72c' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E")}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;color:#14110b;background:var(--honey)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
 button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 button.ok{background:var(--ok);color:#fff}button.no{background:var(--no);color:#fff}
-input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#120f09;color:var(--ink);padding:8px 12px;width:100%}
-h1,h2,.disp{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#120f09;color:var(--ink);padding:8px 12px;width:100%}
+h1,h2,.disp{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
 [hidden]{display:none!important}
 
 /* ---------- çark ekranı ---------- */
@@ -31,36 +31,32 @@ header .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:#14110b;color:var(--honey)}
 .pill i{width:9px;height:9px;border-radius:50%;background:#777}
 .pill.on i{background:var(--ok)}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,36px);max-width:1500px;width:100%;margin:0 auto;align-items:center}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,3vw,36px);max-width:1500px;width:100%;margin:0 auto;align-items:center}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;width:min(100%,78vh);aspect-ratio:1;margin:0 auto}
 #wheel{width:100%;height:100%;display:block;transition:transform 6.2s cubic-bezier(.12,.66,.1,1);filter:drop-shadow(0 18px 40px #000a)}
 .pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:clamp(36px,6%,56px);z-index:2;filter:drop-shadow(0 4px 6px #000a)}
-#spinBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;border-radius:50%;font-family:"Lilita One";font-size:clamp(18px,2.6vw,30px);border:6px solid #14110b;box-shadow:0 0 0 4px var(--honey),0 10px 30px #000a;z-index:2;padding:0}
+#spinBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;font-family:"Lilita One";font-size:clamp(16px,2.3vw,28px);line-height:1;border:6px solid #14110b;box-shadow:0 0 0 4px var(--honey),0 10px 30px #000a;z-index:2;padding:0}
 #spinBtn:hover:not(:disabled){background:#ffd75e}
-.side{display:flex;flex-direction:column;gap:18px}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,30px)}
-#qCard{min-height:300px;display:flex;flex-direction:column;gap:14px;transition:background .3s,border-color .3s}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,32px)}
+#qCard{min-height:360px;display:flex;flex-direction:column;gap:16px;transition:background .3s,border-color .3s}
 #qCard.ok{border-color:var(--ok);background:#173222}#qCard.no{border-color:var(--no);background:#3a1a1c}
-.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;color:#fff}
-.pts{font-family:"Lilita One";font-size:clamp(30px,4vw,48px);color:var(--honey)}
+.chip{font-weight:800;font-size:15px;padding:6px 14px;border-radius:99px;color:#fff;align-self:flex-start}
 #qText{font-size:clamp(22px,2.6vw,34px);font-weight:700;line-height:1.25}
 #qMeta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:14px;margin-top:auto;flex-wrap:wrap}
-.timer{font-family:"Lilita One";font-size:34px;color:var(--ink);min-width:3ch;text-align:right}
+.timer{font-family:"Lilita One";font-size:40px;color:var(--ink);min-width:3ch;text-align:right}
 .timer.low{color:var(--no)}
-#ansBox{background:var(--honey);color:#14110b;border-radius:14px;padding:14px 18px;font-weight:800;font-size:clamp(18px,2vw,24px)}
-#ansBox small{display:block;font-weight:500;font-size:14px;opacity:.8}
-.big{font-family:"Lilita One";font-size:clamp(36px,5vw,64px);line-height:1}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.team{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px;transition:transform .2s,border-color .2s}
-.team.turn{border-color:var(--honey);transform:translateY(-4px);box-shadow:0 8px 24px #ffc72c33}
-.team b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.team .disp{font-size:34px;color:var(--honey)}
-.team.turn b::after{content:" · sırada";color:var(--honey);font-weight:500}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:13px}
-.tools .sp{flex:1}
+.big{font-family:"Lilita One";font-size:clamp(44px,6vw,80px);line-height:1}
+.ansBox{background:var(--honey);color:#14110b;border-radius:14px;padding:14px 18px;font-weight:800;font-size:clamp(18px,2vw,24px)}
+.ansBox small{display:block;font-weight:500;font-size:14px;opacity:.8}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:14px;align-items:center;font-size:clamp(18px,1.8vw,22px);font-weight:700}
+.steps b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--honey);color:#14110b;display:grid;place-items:center;font-family:"Lilita One";font-size:22px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:13px}
+.foot .sp{flex:1}
 kbd{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;color:var(--ink)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
 
 /* ---------- admin ---------- */
 #adminView{max-width:640px;margin:0 auto;padding:16px 16px 60px;display:flex;flex-direction:column;gap:14px}
@@ -73,28 +69,19 @@ kbd{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 6
 #aNote{font-size:15px}
 #aQ{font-size:19px;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.grid2 button,.grid3 button{width:100%;min-height:56px;font-size:17px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .n{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .s{font-family:"Lilita One";font-size:24px;color:var(--honey);min-width:4ch;text-align:right}
-.row button{min-height:40px;padding:6px 10px;font-size:14px}
-details.bank summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.grid2 button{width:100%;min-height:64px;font-size:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.stats .disp{font-size:40px;color:var(--honey)}
 .qi{padding:10px 0;border-bottom:1px solid var(--line)}
 .qi .c{font-size:12px;font-weight:800;color:var(--dim)}
 .qi .a{color:var(--honey);font-weight:700}
-.qi.used{opacity:.45}
+details.bank summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .warn{background:#3a1a1c;border:2px solid var(--no);border-radius:var(--r);padding:14px;font-size:15px}
 .muted{color:var(--dim);font-size:14px}
-
-dialog{background:var(--panel);color:var(--ink);border:2px solid var(--honey);border-radius:var(--r);padding:24px;width:min(440px,92vw)}
-dialog::backdrop{background:#000b}
-dialog form{display:flex;flex-direction:column;gap:12px}
 label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:#000;color:var(--honey);padding:12px 18px;border-radius:12px;font-weight:700;transition:.3s;pointer-events:none;z-index:9}
 #toast.show{transform:translate(-50%,0);opacity:1}
-@media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}.team{transition:none}}
+@media(prefers-reduced-motion:reduce){#wheel{transition-duration:.01s}}
 </style>
 </head>
 <body>
@@ -103,7 +90,7 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
 <div id="wheelView">
   <header>
     <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="20" rx="12" ry="9" fill="#fff" opacity=".85" transform="rotate(-25 22 20)"/><ellipse cx="42" cy="20" rx="12" ry="9" fill="#fff" opacity=".85" transform="rotate(25 42 20)"/><ellipse cx="32" cy="38" rx="16" ry="20" fill="#14110b"/><path d="M17 33h30M16 41h32M19 49h26" stroke="#ffc72c" stroke-width="5"/><circle cx="26" cy="24" r="2.5" fill="#ffc72c"/><circle cx="38" cy="24" r="2.5" fill="#ffc72c"/></svg>
-    <div><h1>BioBuzz Zor Çark</h1><div class="sub">FTC · Biyoloji · Mühendislik · Kod · Fizik-Kimya</div></div>
+    <div><h1>BioBuzz Zor Çark</h1><div class="sub">Çevir · Bil · Ödülü kap</div></div>
     <span class="sp"></span>
     <span class="pill" id="wConn"><i></i><span>Telefon bekleniyor</span></span>
   </header>
@@ -111,84 +98,67 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
     <div class="stage">
       <svg class="pointer" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46L2 6Q20-4 38 6Z" fill="#fff" stroke="#14110b" stroke-width="4" stroke-linejoin="round"/></svg>
       <svg id="wheel" viewBox="-200 -200 400 400" role="img" aria-label="Soru çarkı"></svg>
-      <button id="spinBtn" aria-label="Çarkı çevir">ÇEVİR</button>
+      <button id="spinBtn">ÇEVİR</button>
     </div>
     <div class="side">
-      <div class="card" id="qCard" aria-live="polite">
-        <div class="chips" id="qChips"></div>
-        <div id="qText" class="disp" style="font-family:Rubik">Çarkı çevir, soru gelsin!</div>
-        <div id="ansBox" hidden></div>
-        <div id="qMeta"><span id="qCode"></span><span class="timer" id="wTimer"></span></div>
-      </div>
-      <div class="teams" id="wTeams"></div>
-      <div class="tools">
-        <span><kbd>Boşluk</kbd> çevir · <kbd>D</kbd> doğru · <kbd>Y</kbd> yanlış · <kbd>P</kbd> pas</span>
+      <div class="card" id="qCard" aria-live="polite"></div>
+      <div class="foot">
+        <span><kbd>Boşluk</kbd> çevir / sıradaki · <kbd>D</kbd> doğru · <kbd>Y</kbd> yanlış</span>
         <span class="sp"></span>
-        <button class="ghost" id="setupBtn">Takımlar</button>
         <button class="ghost" id="toAdmin">Yönetici</button>
       </div>
     </div>
   </main>
 </div>
+<canvas id="confetti" hidden></canvas>
 
 <!-- ===================== YÖNETİCİ (telefon) ===================== -->
 <div id="adminView" hidden>
-  <header><h1 style="font-size:28px">Yönetici paneli</h1><span class="sp"></span><span class="pill" id="aConn"><i></i><span>Bağlanıyor</span></span></header>
+  <header><h1 style="font-size:28px">Yönetici</h1><span class="sp"></span><span class="pill" id="aConn"><i></i><span>Bağlanıyor</span></span></header>
 
   <div class="card" id="gate">
     <h2 style="font-size:24px">Şifre</h2>
-    <p class="muted" style="margin:0">Cevaplar yalnızca bu panelde görünür. Bilgisayardaki çark ekranında asla gösterilmez (siz "Ekranda göster" demedikçe).</p>
+    <p class="muted" style="margin:0">Cevap yalnızca bu panelde görünür, çark ekranında görünmez.</p>
     <input id="pin" type="password" autocomplete="off" placeholder="Yönetici şifresi">
     <button id="pinBtn">Paneli aç</button>
     <p id="gateErr"></p>
     <button class="ghost" id="backWheel1">Çark ekranına dön</button>
   </div>
 
-  <div id="panel" hidden>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="warn" id="noRoom" hidden>Canlı bağlantı yok. Çark ekranındaki <b>soru kodunu</b> aşağıdaki kutuya yazarak cevabı görebilirsiniz.</div>
-      <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <div class="chips" id="aChips"><span class="muted" id="aStatus">Çark ekranı bekleniyor…</span></div>
-        <div id="aQ"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" id="aTurn"></span><span class="timer" id="aTimer"></span></div>
-      </div>
-      <div class="ans" id="aAnsCard">
-        <div class="lab">CEVAP</div>
-        <div id="aAns">—</div>
-        <div id="aNote"></div>
-      </div>
-      <div class="grid3">
-        <button class="ok" id="bOk">Doğru</button>
-        <button class="no" id="bNo">Yanlış</button>
-        <button class="ghost" id="bPass">Pas</button>
-      </div>
-      <div class="grid2">
-        <button id="bSpin">Çarkı çevir</button>
-        <button class="ghost" id="bReveal">Ekranda göster</button>
-      </div>
-      <div class="card"><h2 style="font-size:22px;margin-bottom:6px">Puanlar</h2><div id="aTeams"></div></div>
-      <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <label>Soru kodu ile bul<input id="codeIn" placeholder="ör. BIO-07" autocomplete="off"></label>
-        <div id="codeOut" class="muted"></div>
-      </div>
-      <details class="card bank"><summary>Tüm soru bankası (60 soru)</summary><input id="bankQ" placeholder="Ara…" autocomplete="off" style="margin:8px 0"><div id="bank"></div></details>
-      <button class="ghost" id="backWheel2">Bu cihazda çark ekranını aç</button>
+  <div id="panel" hidden style="flex-direction:column;gap:14px">
+    <div class="warn" id="noRoom" hidden>Canlı bağlantı yok. Çark ekranındaki <b>soru kodunu</b> aşağıdaki kutuya yazarak cevabı görebilirsiniz.</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="aChip" class="muted">Çark ekranı bekleniyor…</span><span class="timer" id="aTimer"></span></div>
+      <div id="aQ"></div>
+    </div>
+    <div class="ans">
+      <div class="lab">CEVAP</div>
+      <div id="aAns">—</div>
+      <div id="aNote"></div>
+    </div>
+    <div class="grid2">
+      <button class="ok" id="bOk">Doğru · Ödül</button>
+      <button class="no" id="bNo">Yanlış</button>
+    </div>
+    <div class="grid2">
+      <button id="bSpin">Çarkı çevir</button>
+      <button class="ghost" id="bNext">Sıradaki kişi</button>
+    </div>
+    <div class="card stats">
+      <div><div class="disp" id="sPlayed">0</div><div class="muted">kişi oynadı</div></div>
+      <div><div class="disp" id="sWon">0</div><div class="muted">ödül verildi</div></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <label>Soru kodu ile bul<input id="codeIn" placeholder="ör. BIO-07" autocomplete="off"></label>
+      <div id="codeOut" class="muted"></div>
+    </div>
+    <details class="card bank"><summary>Tüm soru bankası</summary><input id="bankQ" placeholder="Ara…" autocomplete="off" style="margin:8px 0"><div id="bank"></div></details>
+    <div class="grid2">
+      <button class="ghost" id="bResetStats">Sayaçları sıfırla</button>
+      <button class="ghost" id="backWheel2">Çark ekranını aç</button>
     </div>
   </div>
 </div>
-
-<dialog id="setup">
-  <form method="dialog" id="setupForm">
-    <h2 style="font-size:26px">Takımlar</h2>
-    <label>Takım sayısı<select id="tCount"><option>2</option><option>3</option><option>4</option></select></label>
-    <label>1. takım<input id="t0" maxlength="24"></label>
-    <label>2. takım<input id="t1" maxlength="24"></label>
-    <label id="l2">3. takım<input id="t2" maxlength="24"></label>
-    <label id="l3">4. takım<input id="t3" maxlength="24"></label>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button value="save" style="flex:1">Kaydet</button><button value="reset" class="ghost" id="resetBtn">Puanları sıfırla</button></div>
-    <p class="muted" style="margin:0">Puanlar ve kullanılan sorular bu bilgisayarda saklanır.</p>
-  </form>
-</dialog>
 <div id="toast"></div>
 
 <script>
@@ -204,10 +174,7 @@ const CATS = {
   kod:{n:'Kodlama',k:'KOD',col:'#7148c9'},
   fiz:{n:'Fizik & Kimya',k:'FIZ',col:'#d63c4b'}
 };
-const SEGS = [
-  {c:'bio',p:100},{c:'ftc',p:200},{c:'eng',p:300},{c:'kod',p:200},{c:'fiz',p:100},{x:'double'},
-  {c:'bio',p:300},{c:'ftc',p:100},{c:'eng',p:200},{c:'kod',p:300},{c:'fiz',p:200},{x:'bust'}
-];
+const SEGS = ['bio','ftc','eng','kod','fiz','bio','ftc','eng','kod','fiz'];
 /* Soru bankası: c=kategori, q=soru, a=cevap, n=açıklama (isteğe bağlı) */
 const Q = [
  {c:'bio',q:'Calvin döngüsünde CO₂\'yi ribuloz bisfosfata (RuBP) bağlayan enzimin adı nedir?',a:'RuBisCO',n:'Ribuloz-1,5-bisfosfat karboksilaz/oksijenaz; dünyada en bol bulunan protein olduğu düşünülür.'},
@@ -275,7 +242,6 @@ const Q = [
  {c:'fiz',q:'Bir atomun kimyasal özelliklerini büyük ölçüde hangi elektronlar belirler?',a:'Değerlik (en dış kabuk) elektronları'},
  {c:'fiz',q:'Ses havada mı yoksa çelikte mi daha hızlı yayılır?',a:'Çelikte (yaklaşık 5000 m/s; havada yaklaşık 343 m/s)'}
 ];
-// soru kodları: BIO-01 …
 const cnt = {};
 Q.forEach(x=>{cnt[x.c]=(cnt[x.c]||0)+1;x.id=CATS[x.c].k+'-'+String(cnt[x.c]).padStart(2,'0')});
 const byId = Object.fromEntries(Q.map(x=>[x.id,x]));
@@ -285,13 +251,11 @@ const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':
 const toast = t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2200)};
 
 /* ================== DURUM ================== */
-const fresh = ()=>({teams:[{n:'Arılar',s:0},{n:'Petekler',s:0}],turn:0,used:[],rot:0,phase:'idle',seg:-1,qid:null,pts:0,endsAt:0,result:null,reveal:false,v:0});
+/* phase: idle → spin → q → win | lose → (sıradaki) idle */
+const fresh = ()=>({phase:'idle',rot:0,seg:-1,qid:null,endsAt:0,used:[],played:0,won:0,v:0});
 let S = fresh();
 let room = null, peers = [], isWheel = true, unlocked = false;
-
-function save(){
-  try{localStorage.setItem('bbz-cark',JSON.stringify(S))}catch(e){}
-}
+const save = ()=>{try{localStorage.setItem('bbz-cark2',JSON.stringify(S))}catch(e){}};
 
 /* ================== SES ================== */
 let ac=null;
@@ -306,40 +270,34 @@ function drawWheel(){
   const R=190,n=SEGS.length,step=360/n;
   const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return [(r*Math.cos(t)).toFixed(2),(r*Math.sin(t)).toFixed(2)]};
   let h=`<circle r="198" fill="#14110b"/>`;
-  SEGS.forEach((s,i)=>{
-    const a0=i*step,a1=a0+step,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R);
-    const fill=s.x==='double'?'#ffc72c':s.x==='bust'?'#0b0906':CATS[s.c].col;
-    const tc=s.x==='double'?'#14110b':'#fff';
-    const big=s.x==='double'?'2×':s.x==='bust'?'İFLAS':s.p;
-    const small=s.x==='double'?'ÇİFT PUAN':s.x==='bust'?'yarısı gider':CATS[s.c].n.toUpperCase();
-    h+=`<path d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${fill}" stroke="#14110b" stroke-width="3"/>`;
-    h+=`<g transform="rotate(${a0+step/2-90})"><text x="176" y="2" text-anchor="end" dominant-baseline="middle" fill="${tc}" font-family="Lilita One" font-size="${s.x==='bust'?24:30}">${big}</text><text x="${s.x==='bust'?104:118}" y="2" text-anchor="end" dominant-baseline="middle" fill="${tc}" font-family="Rubik" font-weight="800" font-size="${small.length>9?8.5:10}" opacity=".9">${small}</text></g>`;
+  SEGS.forEach((c,i)=>{
+    const a0=i*step,[x0,y0]=pt(a0,R),[x1,y1]=pt(a0+step,R),name=CATS[c].n.toUpperCase();
+    h+=`<path d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${CATS[c].col}" stroke="#14110b" stroke-width="3"/>`;
+    h+=`<g transform="rotate(${a0+step/2-90})"><text x="178" y="2" text-anchor="end" dominant-baseline="middle" fill="#fff" font-family="Lilita One" font-size="${name.length>11?17:name.length>9?19:22}">${name}</text></g>`;
   });
   for(let i=0;i<n;i++){const [x,y]=pt(i*step,190);h+=`<circle cx="${x}" cy="${y}" r="4" fill="#ffc72c" stroke="#14110b" stroke-width="2"/>`}
   $('wheel').innerHTML=h;
 }
 
-/* ================== OYUN MANTIĞI (yalnızca çark ekranı) ================== */
-let spinTimer=null, tickRaf=0;
+/* ================== OYUN (yalnızca çark ekranı yönetir) ================== */
+let spinTimer=null,tickRaf=0;
 function spin(){
-  if(S.phase==='spin')return;
+  if(S.phase!=='idle')return;
   const n=SEGS.length,step=360/n,seg=Math.floor(Math.random()*n);
   const target=(360-(seg*step+step/2))%360+(Math.random()-.5)*step*.7;
-  const base=Math.ceil(S.rot/360)*360;
-  S.rot=base+360*6+target;
-  S.phase='spin';S.seg=seg;S.qid=null;S.result=null;S.reveal=false;S.endsAt=0;
+  S.rot=Math.ceil(S.rot/360)*360+360*6+target;
+  S.phase='spin';S.seg=seg;S.qid=null;S.endsAt=0;
   publish();
   $('wheel').style.transform=`rotate(${S.rot}deg)`;
   startTicks();
   clearTimeout(spinTimer);
-  const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?50:6300;
-  spinTimer=setTimeout(land,dur);
+  spinTimer=setTimeout(land,matchMedia('(prefers-reduced-motion: reduce)').matches?50:6300);
 }
 function startTicks(){
-  cancelAnimationFrame(tickRaf);let last=null;
+  cancelAnimationFrame(tickRaf);let last=null;const step=360/SEGS.length;
   const f=()=>{
     const m=getComputedStyle($('wheel')).transform;
-    if(m&&m!=='none'){const v=m.match(/-?[\d.e]+/g).map(Number);const a=(Math.atan2(v[1],v[0])*180/Math.PI+360)%360;const k=Math.floor(a/30);if(last!==null&&k!==last)beep(900,.03);last=k}
+    if(m&&m!=='none'){const v=m.match(/-?[\d.e]+/g).map(Number);const a=(Math.atan2(v[1],v[0])*180/Math.PI+360)%360;const k=Math.floor(a/step);if(last!==null&&k!==last)beep(900,.03);last=k}
     if(S.phase==='spin')tickRaf=requestAnimationFrame(f);
   };tickRaf=requestAnimationFrame(f);
 }
@@ -349,69 +307,65 @@ function pickQ(c){
   const q=pool[Math.floor(Math.random()*pool.length)];S.used.push(q.id);return q;
 }
 function land(){
-  const s=SEGS[S.seg];
-  if(s.x==='bust'){
-    const t=S.teams[S.turn];t.s=Math.floor(t.s/2);
-    S.phase='bust';S.result='bust';S.turn=(S.turn+1)%S.teams.length;
-    beep(140,.5,'sawtooth',.08);
-  }else{
-    const c=s.x==='double'?Object.keys(CATS)[Math.floor(Math.random()*5)]:s.c;
-    const q=pickQ(c);
-    S.qid=q.id;S.pts=s.x==='double'?600:s.p;S.phase='q';S.endsAt=Date.now()+SURE*1000;
-    beep(660,.12,'triangle',.1);setTimeout(()=>beep(990,.18,'triangle',.1),120);
-  }
+  if(S.phase!=='spin')return;
+  S.qid=pickQ(SEGS[S.seg]).id;S.phase='q';S.endsAt=Date.now()+SURE*1000;S.played++;
+  beep(660,.12,'triangle',.1);setTimeout(()=>beep(990,.18,'triangle',.1),120);
   publish();
 }
 function judge(r){
   if(S.phase!=='q')return;
-  const t=S.teams[S.turn];
-  if(r==='ok'){t.s+=S.pts;beep(784,.12,'triangle',.1);setTimeout(()=>beep(1175,.25,'triangle',.1),120)}
-  else if(r==='no'){t.s-=Math.round(S.pts/2);beep(160,.45,'sawtooth',.08)}
-  S.result=r;S.phase='done';S.reveal=true;S.endsAt=0;
-  S.turn=(S.turn+1)%S.teams.length;
+  S.endsAt=0;
+  if(r==='ok'){S.phase='win';S.won++;fanfare();confetti()}
+  else{S.phase='lose';beep(160,.5,'sawtooth',.08)}
   publish();
 }
-function reveal(){if(S.phase==='q'){S.reveal=true;publish()}}
-function adjust(i,d){if(S.teams[i]&&Number.isFinite(d)){S.teams[i].s+=d;publish()}}
+function next(){
+  if(S.phase==='spin')return;
+  S.phase='idle';S.qid=null;S.seg=-1;S.endsAt=0;publish();
+}
+function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.1),i*130))}
 
 /* Durumu yayınla: soru KİMLİĞİ gider, cevap metni asla gitmez. */
 function publish(){
   S.v++;save();renderWheel();
-  if(room&&isWheel){
-    room.presence({role:'wheel',st:{phase:S.phase,qid:S.qid,seg:S.seg,pts:S.pts,turn:S.turn,teams:S.teams.map(t=>({n:t.n.slice(0,24),s:t.s})),endsAt:S.endsAt,now:Date.now(),result:S.result,reveal:S.reveal,v:S.v}}).catch(()=>{});
-  }
+  if(room&&isWheel)room.presence({role:'wheel',st:{phase:S.phase,qid:S.qid,endsAt:S.endsAt,now:Date.now(),played:S.played,won:S.won,v:S.v}}).catch(()=>{});
 }
 
-/* ================== ÇARK EKRANI ÇİZİMİ ================== */
-function chipFor(c){return `<span class="chip" style="background:${CATS[c].col}">${CATS[c].n}</span>`}
+/* ================== ÇARK EKRANI ================== */
+const chipFor=c=>`<span class="chip" style="background:${CATS[c].col}">${CATS[c].n}</span>`;
 function renderWheel(){
-  const s=SEGS[S.seg],card=$('qCard'),q=S.qid&&byId[S.qid];
-  card.classList.toggle('ok',S.result==='ok');card.classList.toggle('no',S.result==='no'||S.result==='bust');
-  $('spinBtn').disabled=S.phase==='spin';
-  let chips='',text='',code='';
-  if(S.phase==='idle'){text='Çarkı çevir, soru gelsin!'}
-  else if(S.phase==='spin'){text='Dönüyor…';chips=`<span class="pts">?</span>`}
-  else if(S.phase==='bust'){chips=`<span class="chip" style="background:#000">İFLAS</span>`;text=`<span class="big">İFLAS!</span><br>${esc(S.teams[(S.turn-1+S.teams.length)%S.teams.length].n)} puanının yarısını kaybetti.`}
-  else if(q){
-    chips=chipFor(q.c)+(s&&s.x==='double'?'<span class="chip" style="background:#ffc72c;color:#14110b">ÇİFT PUAN</span>':'')+`<span class="pts">${S.pts}</span>`;
-    text=esc(q.q);code='Soru kodu: '+q.id;
-    if(S.phase==='done')text=(S.result==='ok'?'<span class="big" style="color:var(--ok)">DOĞRU!</span>':S.result==='no'?'<span class="big" style="color:var(--no)">YANLIŞ!</span>':'<span class="big">PAS</span>')+'<br><span style="font-size:.75em;opacity:.85">'+esc(q.q)+'</span>';
-  }
-  $('qChips').innerHTML=chips;$('qText').innerHTML=text;$('qCode').textContent=code;
-  const ab=$('ansBox');
-  if(q&&S.reveal){ab.hidden=false;ab.innerHTML=`<small>Cevap</small>${esc(q.a)}${q.n?`<small>${esc(q.n)}</small>`:''}`}else ab.hidden=true;
-  $('wTeams').innerHTML=S.teams.map((t,i)=>`<div class="team ${i===S.turn?'turn':''}"><b>${esc(t.n)}</b><span class="disp">${t.s}</span></div>`).join('');
+  const q=S.qid&&byId[S.qid],card=$('qCard'),b=$('spinBtn');
+  card.className='card'+(S.phase==='win'?' ok':S.phase==='lose'?' no':'');
+  b.disabled=S.phase==='spin'||S.phase==='q';
+  b.innerHTML=S.phase==='win'||S.phase==='lose'?'YENİ<br>KİŞİ':'ÇEVİR';
+  b.setAttribute('aria-label',S.phase==='win'||S.phase==='lose'?'Sıradaki kişi':'Çarkı çevir');
+  let h='';
+  if(S.phase==='idle')h=`<h2 style="font-size:clamp(30px,3.6vw,46px);color:var(--honey)">Bil, ödülü kap!</h2><ol class="steps"><li><b>1</b>Çarkı bir kez çevir</li><li><b>2</b>Gelen soruyu ${SURE} saniyede cevapla</li><li><b>3</b>Doğru bilirsen ödül senin</li></ol><div id="qMeta"><span>Sorular zor. Bol şans!</span></div>`;
+  else if(S.phase==='spin')h=`<div class="big" style="color:var(--honey)">Dönüyor…</div><div id="qText">Hangi konu gelecek?</div>`;
+  else if(q&&S.phase==='q')h=`${chipFor(q.c)}<div id="qText">${esc(q.q)}</div><div id="qMeta"><span>Soru kodu: ${q.id}</span><span class="timer" id="wTimer"></span></div>`;
+  else if(q&&S.phase==='win')h=`<div class="big" style="color:#7ee2a8">TEBRİKLER!</div><div id="qText">Doğru bildin, ödülünü al!</div><div class="ansBox"><small>Cevap</small>${esc(q.a)}</div>`;
+  else if(q&&S.phase==='lose')h=`<div class="big" style="color:#ff8f99">Maalesef!</div><div id="qText" style="font-size:clamp(18px,1.8vw,22px)">${esc(q.q)}</div><div class="ansBox"><small>Doğru cevap</small>${esc(q.a)}${q.n?`<small>${esc(q.n)}</small>`:''}</div><div id="qMeta"><span>Bir dahaki sefere!</span></div>`;
+  card.innerHTML=h;
 }
 function tickTimers(){
-  // çark
   const w=$('wTimer');
-  if(S.phase==='q'&&S.endsAt){const l=Math.max(0,Math.ceil((S.endsAt-Date.now())/1000));w.textContent=l?l:'SÜRE!';w.classList.toggle('low',l<=10);if(l<=5&&l>0&&l!==tickTimers.last){beep(520,.06);tickTimers.last=l}}
-  else w.textContent='';
-  // admin
+  if(w&&S.phase==='q'&&S.endsAt){const l=Math.max(0,Math.ceil((S.endsAt-Date.now())/1000));w.textContent=l?l:'SÜRE BİTTİ';w.classList.toggle('low',l<=10);if(l<=5&&l>0&&l!==tickTimers.last){beep(520,.06);tickTimers.last=l}}
   const st=wheelState(),a=$('aTimer');
-  if(st&&st.phase==='q'&&st.endsAt){const l=Math.max(0,Math.ceil((st.endsAt+st.skew-Date.now())/1000));a.textContent=l?l:'SÜRE!';a.classList.toggle('low',l<=10)}else a.textContent='';
+  if(st&&st.phase==='q'&&st.endsAt){const l=Math.max(0,Math.ceil((st.endsAt+st.skew-Date.now())/1000));a.textContent=l?l:'SÜRE BİTTİ';a.classList.toggle('low',l<=10)}else a.textContent='';
 }
 setInterval(tickTimers,250);
+
+/* konfeti */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('confetti'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;
+  const cols=['#ffc72c','#2f9e63','#e8701a','#2a74c4','#7148c9','#d63c4b','#fff'];
+  const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6,s:5+Math.random()*7,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();
+  const f=t=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(t-t0<4500)requestAnimationFrame(f);else{x.clearRect(0,0,c.width,c.height);c.hidden=true}};
+  requestAnimationFrame(f);
+}
 
 /* ================== YÖNETİCİ ================== */
 function wheelState(){
@@ -421,39 +375,33 @@ function wheelState(){
 }
 function renderAdmin(){
   if(!unlocked)return;
-  const st=wheelState();
-  const ok=!!(room&&room.connected()&&st);
-  ['bOk','bNo','bPass','bReveal'].forEach(id=>$(id).disabled=!(ok&&st.phase==='q'));
-  $('bSpin').disabled=!(ok&&st.phase!=='spin');
-  if(!st){
-    $('aChips').innerHTML=`<span class="muted">${room?'Çark ekranı bekleniyor… Bilgisayarda aynı bağlantıyı açın.':'Canlı bağlantı yok.'}</span>`;
-    $('aQ').textContent='';$('aTurn').textContent='';$('aAns').textContent='—';$('aNote').textContent='';$('aTeams').innerHTML='';return;
-  }
-  const q=typeof st.qid==='string'?byId[st.qid]:null;
-  const teams=Array.isArray(st.teams)?st.teams:[];
-  const cur=teams[st.phase==='done'||st.phase==='bust'?((st.turn-1+teams.length)%teams.length):st.turn];
-  $('aTurn').textContent=cur?(st.phase==='q'?'Cevaplayan: ':'Son: ')+String(cur.n):'';
-  if(st.phase==='spin'){$('aChips').innerHTML='<span class="pts">Dönüyor…</span>';$('aQ').textContent='';$('aAns').textContent='…';$('aNote').textContent=''}
-  else if(st.phase==='bust'){$('aChips').innerHTML='<span class="chip" style="background:#000">İFLAS</span>';$('aQ').textContent='Takım puanının yarısını kaybetti. Sıradaki takım için çevirin.';$('aAns').textContent='—';$('aNote').textContent=''}
+  const st=wheelState(),ok=!!(room&&room.connected()&&st);
+  $('bOk').disabled=$('bNo').disabled=!(ok&&st.phase==='q');
+  $('bSpin').disabled=!(ok&&st.phase==='idle');
+  $('bNext').disabled=!(ok&&(st.phase==='win'||st.phase==='lose'));
+  $('bResetStats').disabled=!ok;
+  $('sPlayed').textContent=st?Number(st.played)||0:0;$('sWon').textContent=st?Number(st.won)||0:0;
+  const q=st&&typeof st.qid==='string'?byId[st.qid]:null;
+  const set=(chip,qt,a,n)=>{$('aChip').innerHTML=chip;$('aQ').textContent=qt;$('aAns').textContent=a;$('aNote').textContent=n||''};
+  if(!st)set(`<span class="muted">${room?'Çark ekranı bekleniyor… Bilgisayarda aynı bağlantıyı açın.':'Canlı bağlantı yok.'}</span>`,'','—');
+  else if(st.phase==='idle')set('<span class="muted">Yeni kişi hazır. Çarkı çevirebilir.</span>','','—');
+  else if(st.phase==='spin')set('<span class="disp" style="font-size:26px;color:var(--honey)">Dönüyor…</span>','','…');
   else if(q){
-    $('aChips').innerHTML=chipFor(q.c)+`<span class="pts">${Number(st.pts)||0}</span><span class="muted">${q.id}</span>`+(st.phase==='done'?`<span class="chip" style="background:${st.result==='ok'?'var(--ok)':st.result==='no'?'var(--no)':'#555'}">${st.result==='ok'?'Doğru':st.result==='no'?'Yanlış':'Pas'}</span>`:'')+(st.reveal&&st.phase==='q'?'<span class="chip" style="background:#555">ekranda</span>':'');
-    $('aQ').textContent=q.q;$('aAns').textContent=q.a;$('aNote').textContent=q.n||'';
-  }else{$('aChips').innerHTML='<span class="muted">Çark hazır. "Çarkı çevir"e basın.</span>';$('aQ').textContent='';$('aAns').textContent='—';$('aNote').textContent=''}
-  $('aTeams').innerHTML=teams.map((t,i)=>`<div class="row"><span class="n">${esc(t.n)}${i===st.turn?' <span class="muted">· sırada</span>':''}</span><button class="ghost" data-adj="${i}" data-d="-100">−100</button><button class="ghost" data-adj="${i}" data-d="100">+100</button><span class="s">${Number(t.s)||0}</span></div>`).join('');
-  renderBank();
+    const tag=st.phase==='win'?'<span class="chip" style="background:var(--ok)">Ödül verildi</span>':st.phase==='lose'?'<span class="chip" style="background:var(--no)">Bilemedi</span>':'';
+    set(chipFor(q.c)+' <span class="muted">'+q.id+'</span> '+tag,q.q,q.a,q.n);
+  }
 }
-function cmd(a,extra){
+function cmd(a){
   if(!room){toast('Canlı bağlantı yok');return}
-  room.emit('cmd',Object.assign({a},extra||{})).catch(e=>toast(e&&e.code==='not_permitted'?'Bu hesabın komut yetkisi yok':'Gönderilemedi'));
+  room.emit('cmd',{a}).catch(e=>toast(e&&e.code==='not_permitted'?'Bu hesabın komut yetkisi yok':'Gönderilemedi'));
 }
 function renderBank(){
-  const f=($('bankQ').value||'').toLocaleLowerCase('tr');const st=wheelState();
+  const f=($('bankQ').value||'').toLocaleLowerCase('tr');
   $('bank').innerHTML=Q.filter(x=>!f||(x.q+x.a+x.id+CATS[x.c].n).toLocaleLowerCase('tr').includes(f)).map(x=>`<div class="qi"><div class="c">${x.id} · ${CATS[x.c].n}</div><div>${esc(x.q)}</div><div class="a">${esc(x.a)}</div></div>`).join('');
 }
 function findCode(){
-  const v=$('codeIn').value.trim().toUpperCase().replace(/\s/g,'').replace('İ','I');
-  const m=v.match(/^([A-Z]{3})-?(\d{1,2})$/);const q=m&&byId[m[1]+'-'+m[2].padStart(2,'0')];
-  const o=$('codeOut');
+  const v=$('codeIn').value.trim().toUpperCase().replace(/\s/g,'').replace(/İ/g,'I'),o=$('codeOut');
+  const m=v.match(/^([A-Z]{3})-?(\d{1,2})$/),q=m&&byId[m[1]+'-'+m[2].padStart(2,'0')];
   if(!v){o.textContent='';return}
   if(!q){o.textContent='Bu kodla soru yok.';return}
   o.innerHTML=`<div style="color:var(--ink);font-weight:700">${esc(q.q)}</div><div class="ans" style="margin-top:8px;padding:14px"><div class="lab">CEVAP</div><div style="font-size:22px;font-weight:800">${esc(q.a)}</div>${q.n?`<div>${esc(q.n)}</div>`:''}</div>`;
@@ -465,7 +413,7 @@ function route(){
   isWheel=!admin;
   $('wheelView').hidden=admin;$('adminView').hidden=!admin;
   try{unlocked=sessionStorage.getItem('bbz-ok')==='1'}catch(e){}
-  $('gate').hidden=unlocked;$('panel').hidden=!unlocked;
+  $('gate').hidden=unlocked;$('panel').hidden=!unlocked;$('panel').style.display=unlocked?'flex':'';
   if(room){
     if(isWheel)publish();
     else room.presence({role:unlocked?'admin':'guest',st:null}).catch(()=>{});
@@ -477,24 +425,22 @@ function renderConn(){
   const admins=peers.filter(p=>p.presence&&p.presence.role==='admin').length;
   const w=$('wConn');w.classList.toggle('on',on&&admins>0);
   w.lastElementChild.textContent=!room?'Tek ekran modu':!on?'Bağlanıyor…':admins?'Yönetici bağlı':'Telefon bekleniyor';
-  const a=$('aConn');const hasW=!!wheelState();a.classList.toggle('on',on&&hasW);
+  const a=$('aConn'),hasW=!!wheelState();a.classList.toggle('on',on&&hasW);
   a.lastElementChild.textContent=!room?'Bağlantı yok':!on?'Bağlanıyor…':hasW?'Çarka bağlı':'Çark bulunamadı';
   $('noRoom').hidden=!!room;
 }
 
 /* ================== OLAYLAR ================== */
-$('spinBtn').onclick=spin;
+$('spinBtn').onclick=()=>S.phase==='idle'?spin():next();
 addEventListener('keydown',e=>{
-  if(!isWheel||e.target.closest('input,select,dialog,textarea'))return;
-  if(e.code==='Space'){e.preventDefault();spin()}
+  if(!isWheel||e.target.closest('input,textarea'))return;
+  if(e.code==='Space'){e.preventDefault();S.phase==='idle'?spin():next()}
   else if(e.key==='d'||e.key==='D')judge('ok');
   else if(e.key==='y'||e.key==='Y')judge('no');
-  else if(e.key==='p'||e.key==='P')judge('pass');
 });
 $('toAdmin').onclick=()=>{location.hash='admin'};
 $('backWheel1').onclick=$('backWheel2').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
 addEventListener('hashchange',route);
-
 $('pinBtn').onclick=()=>{
   if($('pin').value.trim().toLocaleLowerCase('tr')===PIN.toLocaleLowerCase('tr')){
     unlocked=true;try{sessionStorage.setItem('bbz-ok','1')}catch(e){}
@@ -502,56 +448,34 @@ $('pinBtn').onclick=()=>{
   }else $('gateErr').textContent='Şifre yanlış.';
 };
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinBtn').click()});
-$('bOk').onclick=()=>cmd('judge',{r:'ok'});
-$('bNo').onclick=()=>cmd('judge',{r:'no'});
-$('bPass').onclick=()=>cmd('judge',{r:'pass'});
+$('bOk').onclick=()=>cmd('ok');
+$('bNo').onclick=()=>cmd('no');
 $('bSpin').onclick=()=>cmd('spin');
-$('bReveal').onclick=()=>cmd('reveal');
-$('aTeams').onclick=e=>{const b=e.target.closest('[data-adj]');if(b)cmd('adj',{t:+b.dataset.adj,d:+b.dataset.d})};
+$('bNext').onclick=()=>cmd('next');
+$('bResetStats').onclick=()=>cmd('reset');
 $('codeIn').oninput=findCode;
 $('bankQ').oninput=renderBank;
-
-// takım ayarları
-const syncCount=()=>{const n=+$('tCount').value;$('l2').hidden=n<3;$('l3').hidden=n<4};
-$('tCount').onchange=syncCount;
-$('setupBtn').onclick=()=>{
-  $('tCount').value=S.teams.length;
-  for(let i=0;i<4;i++)$('t'+i).value=S.teams[i]?S.teams[i].n:['Arılar','Petekler','Kovan','Polen'][i];
-  syncCount();$('setup').showModal();
-};
-$('setup').addEventListener('close',()=>{
-  const v=$('setup').returnValue;
-  if(v==='save'){
-    const n=+$('tCount').value;
-    S.teams=Array.from({length:n},(_,i)=>({n:($('t'+i).value.trim()||('Takım '+(i+1))).slice(0,24),s:S.teams[i]?S.teams[i].s:0}));
-    S.turn=S.turn%n;publish();toast('Takımlar kaydedildi');
-  }else if(v==='reset'){
-    S.teams.forEach(t=>t.s=0);S.turn=0;S.used=[];S.phase='idle';S.qid=null;S.seg=-1;S.result=null;publish();toast('Puanlar sıfırlandı');
-  }
-});
 
 /* ================== CANLI BAĞLANTI ================== */
 async function connect(){
   try{room=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){room=null}
   if(!room){renderConn();renderAdmin();return}
-  room.onConnection(()=>{renderConn();renderAdmin();if(isWheel)publish()},()=>{renderConn()});
+  room.onConnection(()=>{renderConn();renderAdmin();if(isWheel)publish()},()=>renderConn());
   room.onPeers(ch=>{peers=ch.peers;renderConn();renderAdmin()});
   room.on('cmd',m=>{
     if(!isWheel||!m||!m.data||typeof m.data!=='object')return;
-    const d=m.data;
-    if(d.a==='spin')spin();
-    else if(d.a==='judge'&&['ok','no','pass'].includes(d.r))judge(d.r);
-    else if(d.a==='reveal')reveal();
-    else if(d.a==='adj')adjust(+d.t,Math.max(-1000,Math.min(1000,+d.d)));
+    const a=m.data.a;
+    if(a==='spin')spin();else if(a==='ok')judge('ok');else if(a==='no')judge('no');else if(a==='next')next();
+    else if(a==='reset'){S.played=0;S.won=0;S.used=[];publish()}
   });
   route();
 }
 
 /* ================== BAŞLAT ================== */
 function start(data){
-  let saved=data&&data.teams?data:null;
-  if(!saved){try{saved=JSON.parse(localStorage.getItem('bbz-cark')||'null')}catch(e){}}
-  if(saved&&Array.isArray(saved.teams))S=Object.assign(fresh(),saved);
+  let saved=data&&data.used?data:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem('bbz-cark2')||'null')}catch(e){}}
+  if(saved&&Array.isArray(saved.used))S=Object.assign(fresh(),saved);
   if(S.phase==='spin'){S.phase='idle';S.seg=-1}
   drawWheel();
   $('wheel').style.transition='none';$('wheel').style.transform=`rotate(${S.rot}deg)`;
