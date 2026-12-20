@@ -126,7 +126,7 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
   </div>
 
   <div id="panel" hidden style="flex-direction:column;gap:14px">
-    <div class="warn" id="noRoom" hidden>Canlı bağlantı yok. Çark ekranındaki <b>soru kodunu</b> aşağıdaki kutuya yazarak cevabı görebilirsiniz.</div>
+    <div class="warn" id="noRoom" hidden>Canlı bağlantı kurulamadı. Çark ekranındaki <b>soru kodunu</b> aşağıdaki kutuya yazarak cevabı görebilirsiniz.</div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span id="aChip" class="muted">Çark ekranı bekleniyor…</span><span class="timer" id="aTimer"></span></div>
       <div id="aQ"></div>
@@ -161,6 +161,7 @@ label{font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px}
 </div>
 <div id="toast"></div>
 
+<script src="mqtt.min.js"></script>
 <script>
 {
 /* ================== AYARLAR ================== */
@@ -254,7 +255,7 @@ const toast = t=>{const e=$('toast');e.textContent=t;e.classList.add('show');cle
 /* phase: idle → spin → q → win | lose → (sıradaki) idle */
 const fresh = ()=>({phase:'idle',rot:0,seg:-1,qid:null,endsAt:0,used:[],played:0,won:0,v:0});
 let S = fresh();
-let room = null, peers = [], isWheel = true, unlocked = false;
+let isWheel = true, unlocked = false;
 const save = ()=>{try{localStorage.setItem('bbz-cark2',JSON.stringify(S))}catch(e){}};
 
 /* ================== SES ================== */
@@ -328,7 +329,7 @@ function fanfare(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.22,'
 /* Durumu yayınla: soru KİMLİĞİ gider, cevap metni asla gitmez. */
 function publish(){
   S.v++;save();renderWheel();
-  if(room&&isWheel)room.presence({role:'wheel',st:{phase:S.phase,qid:S.qid,endsAt:S.endsAt,now:Date.now(),played:S.played,won:S.won,v:S.v}}).catch(()=>{});
+  if(isWheel)net.pub('state',{phase:S.phase,qid:S.qid,endsAt:S.endsAt,played:S.played,won:S.won,t:Date.now()},true);
 }
 
 /* ================== ÇARK EKRANI ================== */
@@ -351,7 +352,7 @@ function tickTimers(){
   const w=$('wTimer');
   if(w&&S.phase==='q'&&S.endsAt){const l=Math.max(0,Math.ceil((S.endsAt-Date.now())/1000));w.textContent=l?l:'SÜRE BİTTİ';w.classList.toggle('low',l<=10);if(l<=5&&l>0&&l!==tickTimers.last){beep(520,.06);tickTimers.last=l}}
   const st=wheelState(),a=$('aTimer');
-  if(st&&st.phase==='q'&&st.endsAt){const l=Math.max(0,Math.ceil((st.endsAt+st.skew-Date.now())/1000));a.textContent=l?l:'SÜRE BİTTİ';a.classList.toggle('low',l<=10)}else a.textContent='';
+  if(st&&st.phase==='q'&&st.endsAt){const l=Math.max(0,Math.ceil((st.endsAt-Date.now())/1000));a.textContent=l?l:'SÜRE BİTTİ';a.classList.toggle('low',l<=10)}else a.textContent='';
 }
 setInterval(tickTimers,250);
 
@@ -368,14 +369,10 @@ function confetti(){
 }
 
 /* ================== YÖNETİCİ ================== */
-function wheelState(){
-  const w=peers.filter(p=>p.presence&&p.presence.role==='wheel'&&p.presence.st&&typeof p.presence.st==='object').sort((a,b)=>b.updatedAt-a.updatedAt)[0];
-  if(!w)return null;
-  const st=w.presence.st;return Object.assign({},st,{skew:w.updatedAt-(Number(st.now)||w.updatedAt)});
-}
+function wheelState(){return net.remote}
 function renderAdmin(){
   if(!unlocked)return;
-  const st=wheelState(),ok=!!(room&&room.connected()&&st);
+  const st=wheelState(),ok=!!(net.up()&&st);
   $('bOk').disabled=$('bNo').disabled=!(ok&&st.phase==='q');
   $('bSpin').disabled=!(ok&&st.phase==='idle');
   $('bNext').disabled=!(ok&&(st.phase==='win'||st.phase==='lose'));
@@ -383,7 +380,7 @@ function renderAdmin(){
   $('sPlayed').textContent=st?Number(st.played)||0:0;$('sWon').textContent=st?Number(st.won)||0:0;
   const q=st&&typeof st.qid==='string'?byId[st.qid]:null;
   const set=(chip,qt,a,n)=>{$('aChip').innerHTML=chip;$('aQ').textContent=qt;$('aAns').textContent=a;$('aNote').textContent=n||''};
-  if(!st)set(`<span class="muted">${room?'Çark ekranı bekleniyor… Bilgisayarda aynı bağlantıyı açın.':'Canlı bağlantı yok.'}</span>`,'','—');
+  if(!st)set(`<span class="muted">${net.up()?'Çark ekranı bekleniyor… Bilgisayarda aynı sayfayı açın.':'Bağlanıyor…'}</span>`,'','—');
   else if(st.phase==='idle')set('<span class="muted">Yeni kişi hazır. Çarkı çevirebilir.</span>','','—');
   else if(st.phase==='spin')set('<span class="disp" style="font-size:26px;color:var(--honey)">Dönüyor…</span>','','…');
   else if(q){
@@ -392,8 +389,8 @@ function renderAdmin(){
   }
 }
 function cmd(a){
-  if(!room){toast('Canlı bağlantı yok');return}
-  room.emit('cmd',{a}).catch(e=>toast(e&&e.code==='not_permitted'?'Bu hesabın komut yetkisi yok':'Gönderilemedi'));
+  if(!net.up()){toast('Bağlantı yok');return}
+  net.pub('cmd',{a,id:Math.random().toString(36).slice(2),t:Date.now()},false);
 }
 function renderBank(){
   const f=($('bankQ').value||'').toLocaleLowerCase('tr');
@@ -414,20 +411,17 @@ function route(){
   $('wheelView').hidden=admin;$('adminView').hidden=!admin;
   try{unlocked=sessionStorage.getItem('bbz-ok')==='1'}catch(e){}
   $('gate').hidden=unlocked;$('panel').hidden=!unlocked;$('panel').style.display=unlocked?'flex':'';
-  if(room){
-    if(isWheel)publish();
-    else room.presence({role:unlocked?'admin':'guest',st:null}).catch(()=>{});
-  }
+  net.role(isWheel?'wheel':unlocked?'admin':null);
+  if(isWheel)publish();
   renderConn();renderAdmin();
 }
 function renderConn(){
-  const on=!!(room&&room.connected());
-  const admins=peers.filter(p=>p.presence&&p.presence.role==='admin').length;
-  const w=$('wConn');w.classList.toggle('on',on&&admins>0);
-  w.lastElementChild.textContent=!room?'Tek ekran modu':!on?'Bağlanıyor…':admins?'Yönetici bağlı':'Telefon bekleniyor';
-  const a=$('aConn'),hasW=!!wheelState();a.classList.toggle('on',on&&hasW);
-  a.lastElementChild.textContent=!room?'Bağlantı yok':!on?'Bağlanıyor…':hasW?'Çarka bağlı':'Çark bulunamadı';
-  $('noRoom').hidden=!!room;
+  const up=net.up(),lib=!!window.mqtt;
+  const w=$('wConn');w.classList.toggle('on',up&&net.peerOn);
+  w.lastElementChild.textContent=!lib?'Bağlantı yok':!up?'Bağlanıyor…':net.peerOn?'Telefon bağlı':'Telefon bekleniyor';
+  const a=$('aConn'),hasW=up&&net.peerOn&&!!net.remote;a.classList.toggle('on',hasW);
+  a.lastElementChild.textContent=!lib?'Bağlantı yok':!up?'Bağlanıyor…':hasW?'Çarka bağlı':'Çark kapalı';
+  $('noRoom').hidden=lib&&up;
 }
 
 /* ================== OLAYLAR ================== */
@@ -456,20 +450,59 @@ $('bResetStats').onclick=()=>cmd('reset');
 $('codeIn').oninput=findCode;
 $('bankQ').oninput=renderBank;
 
-/* ================== CANLI BAĞLANTI ================== */
-async function connect(){
-  try{room=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){room=null}
-  if(!room){renderConn();renderAdmin();return}
-  room.onConnection(()=>{renderConn();renderAdmin();if(isWheel)publish()},()=>renderConn());
-  room.onPeers(ch=>{peers=ch.peers;renderConn();renderAdmin()});
-  room.on('cmd',m=>{
-    if(!isWheel||!m||!m.data||typeof m.data!=='object')return;
-    const a=m.data.a;
-    if(a==='spin')spin();else if(a==='ok')judge('ok');else if(a==='no')judge('no');else if(a==='next')next();
-    else if(a==='reset'){S.played=0;S.won=0;S.used=[];publish()}
-  });
-  route();
-}
+/* ================== CANLI BAĞLANTI (MQTT) ==================
+   İki cihaz, herkese açık ücretsiz MQTT sunucuları üzerinden konuşur.
+   Aynı anda üç sunucuya bağlanılır; biri çalışmazsa diğerleri yeter.
+   Kanal adı şifreden türetilir: aynı şifreyi kullanan cihazlar eşleşir.
+   Ağa yalnızca soru KODU gider, cevap metni asla gitmez. */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const hash=t=>{let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const T='biobuzz-cark/'+hash(PIN+'|ftc-biobuzz')+hash('x'+PIN);
+const net={
+  clients:[],myRole:null,remote:null,peerOn:false,peerSeen:{},seenCmd:new Set(),
+  up(){return this.clients.some(c=>c.connected)},
+  role(r){
+    if(r===this.myRole)return;
+    this.myRole=r;this.clients.forEach(c=>{try{c.end(true)}catch(e){}});this.clients=[];this.remote=null;this.peerOn=false;this.peerSeen={};
+    if(!r||!window.mqtt){renderConn();return}
+    const other=r==='wheel'?'admin':'wheel';
+    BROKERS.forEach((url,bi)=>{
+      let c;
+      try{c=mqtt.connect(url,{clientId:'bbz-'+r+'-'+Math.random().toString(16).slice(2,10),clean:true,keepalive:20,reconnectPeriod:3000,connectTimeout:10000,
+        will:{topic:T+'/'+r+'-on',payload:'0',retain:true,qos:0}})}catch(e){return}
+      c.on('connect',()=>{
+        c.subscribe([T+'/'+other+'-on',r==='wheel'?T+'/cmd':T+'/state']);
+        c.publish(T+'/'+r+'-on','1',{retain:true});
+        if(r==='wheel')publish();
+        renderConn();renderAdmin();
+      });
+      c.on('close',()=>{renderConn();renderAdmin()});
+      c.on('error',()=>{});
+      c.on('message',(topic,buf)=>{
+        if(this.myRole!==r)return;
+        const txt=buf.toString();
+        if(topic.endsWith('-on')){this.peerSeen[bi]=txt==='1';this.peerOn=Object.values(this.peerSeen).some(Boolean);renderConn();renderAdmin();return}
+        let d;try{d=JSON.parse(txt)}catch(e){return}
+        if(!d||typeof d!=='object')return;
+        if(topic===T+'/state'&&r==='admin'){
+          if(!this.remote||(+d.t||0)>=(+this.remote.t||0)){this.remote=d;renderConn();renderAdmin()}
+        }else if(topic===T+'/cmd'&&r==='wheel'){
+          if(!d.id||this.seenCmd.has(d.id)||Math.abs(Date.now()-(+d.t||0))>60000)return;
+          this.seenCmd.add(d.id);
+          const a=d.a;
+          if(a==='spin')spin();else if(a==='ok')judge('ok');else if(a==='no')judge('no');else if(a==='next')next();
+          else if(a==='reset'){S.played=0;S.won=0;S.used=[];publish()}
+        }
+      });
+      this.clients.push(c);
+    });
+    renderConn();
+  },
+  pub(kind,data,retain){
+    const m=JSON.stringify(data);
+    this.clients.forEach(c=>{if(c.connected)c.publish(T+'/'+kind,m,{retain,qos:0})});
+  }
+};
 
 /* ================== BAŞLAT ================== */
 function start(data){
@@ -481,7 +514,6 @@ function start(data){
   $('wheel').style.transition='none';$('wheel').style.transform=`rotate(${S.rot}deg)`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{$('wheel').style.transition=''}));
   renderBank();route();renderWheel();
-  connect();
 }
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
